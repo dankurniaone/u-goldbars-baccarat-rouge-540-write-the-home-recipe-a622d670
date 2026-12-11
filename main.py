@@ -1,41 +1,43 @@
-"""Baccarat Rouge 540 home recipe — 50 ml EDP at 20%.
+#!/usr/bin/env python3
+"""Baccarat Rouge 540 home recipe, round 2.
 
-Writes the recipe to /output/entry.txt (or MAKEFUN_OUTPUT_DIR).
-Concentrate math: 200 drops ~= 10 ml; + 40 ml perfumer's alcohol = 50 ml at 20%.
-Oakmoss check: 10 drops of a 10% dilution = 0.05 ml neat in 50 ml = 0.1%,
-inside the IFRA 0.1% limit for oakmoss absolute in fine fragrance.
+Mechanism change from round 1: weighed in grams on a 0.01 g scale
+instead of counted in drops, built as three accords in sequence
+(base first, floral heart, saffron last), two-stage maceration with
+a blotter test for judging when it has settled.
 """
 
 import os
 
 RECIPE = (
-    "BR540 at home — 50 ml EDP at 20%.\n"
-    "\n"
-    "Concentrate, 200 drops (10 ml). Top: saffron 10% tincture 20, jasmine absolute 40. "
-    "Heart: cedarwood Virginia 30 (amberwood), ambergris tincture 3% 20, ambroxan 10% 40. "
-    "Base: fir balsam absolute 20, ethyl maltol 10% 20 (sugar-cane sweetness), oakmoss 10% 10.\n"
-    "\n"
-    "Blend in that order. Rest 24 hours, add 40 ml perfumer's alcohol (95%), shake daily "
-    "for a week, then macerate 4 weeks cool and dark. Strain through a coffee filter if cloudy; "
-    "bottle in amber glass.\n"
-    "\n"
-    "Wear: 2 sprays on pulse points, 8-10 hours. Ready when the alcohol sharpness is gone "
-    "and the saffron-amber warmth turns round and sweet.\n"
-    "\n"
-    "Safety: patch-test your inner arm, wait 24 hours. Oakmoss is 0.1% neat in the finished "
-    "bottle, inside IFRA limits. Saffron can stain light fabric — spray under clothes. "
-    "Use within 12 months.\n"
-    "\n"
-    "Find it: ambroxan, ethyl maltol, fir balsam and oakmoss from a perfumery supplier; "
-    "saffron threads from a spice shop, tinctured 10% in alcohol for a week."
+    "Weigh it, don't count drops: a 0.01 g scale makes it repeatable. "
+    "30 ml at 20%.\n\n"
+    "Buy absolutes pre-diluted at 10% in DPG so they pour: ambroxan, "
+    "amberwood, hedione, ethyl maltol, fir balsam, jasmine sambac, "
+    "cedarwood Atlas, oakmoss, saffron absolute 1%, perfumer's alcohol "
+    "(96% ethanol), 30 ml atomiser.\n\n"
+    "Concentrate 6.00 g, base first: ambroxan 10% 2.10 g, amberwood "
+    "0.90 g, ethyl maltol 10% 0.60 g, fir balsam 10% 0.45 g, cedarwood "
+    "0.30 g, oakmoss 10% 0.12 g. Rest 24 h, then hedione 0.75 g and "
+    "jasmine 10% 0.30 g, saffron 1% "
+    "0.48 g last so its sparkle stays on top. Saffron over amberwood "
+    "and balsam is the spine; ambroxan gives the ambergris glow, ethyl "
+    "maltol the burnt sugar cane.\n\n"
+    "Stir in 24.0 g perfumer's alcohol. Macerate 3 weeks dark, shake "
+    "daily week one. Settled when the alcohol bite is gone and a 6-hour "
+    "blotter still smells of warm amber. Two sprays, no "
+    "rubbing; it projects, skip the third. Store cool and dark, "
+    "patch-test first; oakmoss stays under skin limits at this dose."
 )
 
 
-def main():
+def main() -> None:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(RECIPE)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(RECIPE)
+    print(f"wrote {len(RECIPE)} chars to {path}")
 
 
 if __name__ == "__main__":
